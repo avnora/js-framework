@@ -1,71 +1,39 @@
-<p align="center" style="margin: 64px 0 80px;">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-    <img alt="Avnora" src=".github/assets/logo-light.svg" height="56">
-  </picture>
-</p>
+[![Avnora Logo](https://raw.githubusercontent.com/avnora/.github/main/profile/assets/logo.svg)](https://github.com/avnora/js-framework)
 
 ## About AvnoraJS
 
-> **Note:** This repository contains the core code of the AvnoraJS framework. If you want to build an application using AvnoraJS, start with the [Quick Start](#quick-start).
+> **Note:** This repository contains the core code of the AvnoraJS framework. If you want to build an application using AvnoraJS, visit the main [AvnoraJS repository](https://github.com/avnora/js-framework).
 
-**AvnoraJS is a full-stack JavaScript framework for building ambitious web applications.**
+AvnoraJS is a full-stack JavaScript framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. AvnoraJS gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
 
-AvnoraJS gives you everything you need out of the box, with the same conventions and architecture as AvnoraPHP.
+- [Simple, fast routing engine](https://github.com/avnora/js-framework/blob/main/DOCS.md#routing)
+- Expressive [request validation](https://github.com/avnora/js-framework/blob/main/DOCS.md#validation)
+- Multiple back-ends for [session](https://github.com/avnora/js-framework/blob/main/DOCS.md#sessions) and [cache](https://github.com/avnora/js-framework/blob/main/DOCS.md#cache) storage
+- Expressive, intuitive [database ORM](https://github.com/avnora/js-framework/blob/main/DOCS.md#models)
+- Database agnostic [schema migrations](https://github.com/avnora/js-framework/blob/main/DOCS.md#migrations)
+- [Robust background job processing](https://github.com/avnora/js-framework/blob/main/DOCS.md#queues)
+- [Concurrent task management](https://github.com/avnora/js-framework/blob/main/DOCS.md#tasks)
+- [Real-time event broadcasting](https://github.com/avnora/js-framework/blob/main/DOCS.md#broadcasting)
+- Modern full-stack frontend integration
 
----
+AvnoraJS is accessible, yet powerful, providing tools needed for large, robust applications. A superb combination of simplicity, elegance, and innovation gives you a complete toolset required to build any application with which you are tasked.
 
-Follows the exact **AvnoraPHP** architecture and directory layout:
-- `core/` (`Application`, `Router`, `PageRouter`, `Ssr`, `Actions`, `Build`, `Isr`, `ClientRuntime`, `Validator`, `Auth`, `Gate`, `Queue`, `Cache`, `Event`, `Security`)
-- `app/` (`controllers/`, `models/`, `middlewares/`)
-- `resources/views/` (`home.js`, `users/[id].js`, `layouts/main.js`)
-- `routes/web.js`
-- `migrations/`, `storage/`, `assets/`, `tests/`, `config.js`, `avnora`
+## Learning AvnoraJS
 
-## Core Capabilities
+AvnoraJS has extensive and thorough [documentation](https://github.com/avnora/js-framework/blob/main/DOCS.md), making it a breeze to get started with the framework. If you're new to AvnoraJS, start with the [Quick Start](https://github.com/avnora/js-framework/blob/main/DOCS.md#quick-start).
 
-- **Routing & SSR:** Named and dynamic routes, route groups, middleware pipelines, file-based routing, streaming SSR, and static site generation.
-- **Database & Models:** SQLite engine, migrations, standard `User`, `EmailLog`, and `SystemSetting` models.
-- **Auth & Security:** Bearer tokens, validation, queues, cache, events, CSRF, CORS, idempotency, rate limiting, and role middleware.
-- **Developer Tooling:** Built-in development server, builder, route listing, and test runner.
+## Contributing
 
-## Project Structure
+We welcome bug reports and feature ideas as [issues](https://github.com/avnora/js-framework/issues). This repository doesn't accept pull requests from outside contributors. Instead, once the Avnora team approves an issue, an agent makes the change and opens the pull request.
 
-```text
-app/
-  controllers/       Application controllers
-  middlewares/       Application middleware aliases
-  models/            User, EmailLog, SystemSetting
-core/                Framework kernel and services
-migrations/          Versioned database migrations
-resources/views/     Pages and layouts
-routes/              HTTP routes
-tests/               Framework and parity tests
-```
+## Code of Conduct
 
-## Quick Start
+In order to ensure that the Avnora community is welcoming to all, please review and abide by the [Code of Conduct](https://github.com/avnora/.github/blob/main/CODE_OF_CONDUCT.md).
 
-```sh
-node avnora dev
-node avnora build
-node avnora route:list
-node avnora test
-```
+## Security Vulnerabilities
 
-## Models & Migrations
-
-The initial migration creates the standard `users`, `email_logs`, and `system_settings` tables.
-
-```js
-import { Application } from './core/Application.js';
-import { Migrator } from './core/Migrator.js';
-import { SqliteDb } from './core/SqliteDb.js';
-
-const app = new Application();
-const db = new SqliteDb('storage/db/database.sqlite');
-await new Migrator(db, 'migrations').migrate();
-```
+Please review [our security policy](https://github.com/avnora/js-framework/security/policy) on how to report security vulnerabilities.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+AvnoraJS is open-sourced software licensed under the [MIT license](https://github.com/avnora/js-framework/blob/main/LICENSE).
