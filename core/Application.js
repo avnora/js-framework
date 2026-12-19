@@ -9,6 +9,8 @@ import { Router } from './Router.js';
 import { Cache } from './Cache.js';
 import { Event } from './Event.js';
 import { Cookies } from './WebEngine.js';
+import { User } from '../app/models/User.js';
+import { Database } from './Database.js';
 
 export class Application {
   static app = null;
@@ -18,6 +20,9 @@ export class Application {
     this.router = new Router();
     this.cache = Cache;
     this.events = Event;
+    this.db = new Database();
+    this.models = { User };
+    User.db = () => this.db;
     this.container = new Map();
     Application.app = this;
   }
