@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+  <img alt="AvnoraJS" src=".github/assets/logo-light.svg" height="56">
+</picture>
+
 # About AvnoraJS
 
 > **Note:** This repository contains the core code of the AvnoraJS framework. If you want to build an application using AvnoraJS, start with the [Quick Start](#quick-start).
@@ -44,3 +49,21 @@ node avnora build
 node avnora route:list
 node avnora test
 ```
+
+## Models & Migrations
+
+The initial migration creates the standard `users`, `email_logs`, and `system_settings` tables.
+
+```js
+import { Application } from './core/Application.js';
+import { Migrator } from './core/Migrator.js';
+import { SqliteDb } from './core/SqliteDb.js';
+
+const app = new Application();
+const db = new SqliteDb('storage/db/database.sqlite');
+await new Migrator(db, 'migrations').migrate();
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
