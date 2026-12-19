@@ -1,55 +1,19 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-  <img alt="AvnoraJS" src=".github/assets/logo-light.svg" height="56">
-</picture>
+# AvnoraJS
 
-**JavaScript framework** from [Avnora](https://github.com/avnora). [One sentence: what it does, and for whom.]
+**Full-stack JavaScript web framework** from **AVNORA** — *Engineering What's Next.*
 
-> [!NOTE]
-> **AvnoraJS is planned.** There is nothing to install yet. Follow this repository to hear when it can be tried.
+Follows the exact **AvnoraPHP** architecture and directory layout:
+- `core/` (`Application`, `Router`, `PageRouter`, `Ssr`, `Actions`, `Build`, `Isr`, `ClientRuntime`, `Validator`, `Auth`, `Gate`, `Queue`, `Cache`, `Event`, `Security`)
+- `app/` (`controllers/`, `models/`, `middlewares/`)
+- `resources/views/` (`home.js`, `users/[id].js`, `layouts/main.js`)
+- `routes/web.js`
+- `migrations/`, `storage/`, `assets/`, `tests/`, `config.js`, `avnora`
 
-## Install
-
-Requires [language and minimum version].
+## Quick Start
 
 ```sh
-npm install @avnora/js-framework
+node avnora dev
+node avnora build
+node avnora route:list
+node avnora test
 ```
-
-## Quick start
-
-```
-[The shortest complete example that does something useful. It must run as written.]
-```
-
-[One sentence on what the reader should see.]
-
-## What it does
-
-- [A specific ability, not an adjective]
-- [A specific ability]
-- [A specific ability]
-
-## What it does not do
-
-- [A limit people will run into, and what to use instead]
-
-## Documentation
-
-- [Guide]([link])
-- [Reference]([link])
-- [Upgrade guides]([link])
-
-## Supported versions
-
-| Version | [Language] | Security fixes until |
-|---|---|---|
-| [0.x] | [versions] | [date] |
-
-## Contributing
-
-Start with the [contributing guide](https://github.com/avnora/.github/blob/main/CONTRIBUTING.md). Issues marked [good first issue](https://github.com/avnora/js-framework/labels/good%20first%20issue) are small and clearly described. Report security problems [privately](https://github.com/avnora/js-framework/security).
-
-## Licence
-
-[MIT](LICENSE)

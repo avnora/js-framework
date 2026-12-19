@@ -1,0 +1,14 @@
+{
+  "name": "@avnora/js",
+  "version": "1.0.0",
+  "description": "AvnoraJS Framework — Zero-bloat JavaScript web framework following the AVNORA pattern.",
+  "type": "module",
+  "main": "./core/Application.js",
+  "scripts": {
+    "test": "node avnora test"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

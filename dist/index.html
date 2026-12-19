@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="File-based routing, SSR, Server Actions, and SSG from AVNORA.">
+  <title>AvnoraJS — Full-Stack JavaScript Framework</title>
+</head>
+<body>
+  
+    <style>
+      body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #0B0D0E; color: #F3F5F6; }
+      header { padding: 1rem 2rem; border-bottom: 1px solid #2B2E31; display: flex; justify-content: space-between; align-items: center; }
+      header a { color: #F3F5F6; text-decoration: none; margin-left: 1.25rem; }
+      #avnora-root { max-width: 900px; margin: 3rem auto; padding: 0 1.5rem; }
+      .accent { color: #EAB308; }
+    </style>
+    <header>
+      <strong>AvnoraJS</strong>
+      <nav>
+        <a href="/" data-avnora-link>Home</a>
+        <a href="/users/1" data-avnora-link>User #1</a>
+        <a href="/health">Health</a>
+      </nav>
+    </header>
+    <main id="avnora-root">
+    <h1>AvnoraJS <span class="accent">Full-Stack</span></h1>
+    <p>Engineering What's Next. File-based routing, SSR, Server Actions, and SSG — zero Webpack bloat.</p>
+  </main>
+  
+  <script>(function(){
+  document.addEventListener('click', async function(e){
+    const a = e.target.closest('a[data-avnora-link]');
+    if (!a || a.origin !== location.origin) return;
+    e.preventDefault();
+    const res = await fetch(a.href, { headers: { 'X-Avnora-Soft': '1' } });
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    document.title = doc.title;
+    const main = document.querySelector('#avnora-root');
+    const nextMain = doc.querySelector('#avnora-root');
+    if (main && nextMain) main.innerHTML = nextMain.innerHTML;
+    else document.body.innerHTML = doc.body.innerHTML;
+    history.pushState({}, '', a.href);
+  });
+})();</script>
+  
+</body>
+</html>
