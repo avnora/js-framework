@@ -15,6 +15,27 @@ Follows the exact **AvnoraPHP** architecture and directory layout:
 - `routes/web.js`
 - `migrations/`, `storage/`, `assets/`, `tests/`, `config.js`, `avnora`
 
+## Core Capabilities
+
+- **Routing & SSR:** Named and dynamic routes, route groups, middleware pipelines, file-based routing, streaming SSR, and static site generation.
+- **Database & Models:** SQLite engine, migrations, standard `User`, `EmailLog`, and `SystemSetting` models.
+- **Auth & Security:** Bearer tokens, validation, queues, cache, events, CSRF, CORS, idempotency, rate limiting, and role middleware.
+- **Developer Tooling:** Built-in development server, builder, route listing, and test runner.
+
+## Project Structure
+
+```text
+app/
+  controllers/       Application controllers
+  middlewares/       Application middleware aliases
+  models/            User, EmailLog, SystemSetting
+core/                Framework kernel and services
+migrations/          Versioned database migrations
+resources/views/     Pages and layouts
+routes/              HTTP routes
+tests/               Framework and parity tests
+```
+
 ## Quick Start
 
 ```sh
